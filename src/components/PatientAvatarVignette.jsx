@@ -12,6 +12,7 @@ import {
   X
 } from 'lucide-react';
 import { soundEngine } from '../audio/soundEngine';
+import { isConsciousPostRce } from '../services/clinicalEngine';
 
 /**
  * Realistic Interactive Patient Vignette & Consciousness Avatar
@@ -49,10 +50,11 @@ export default function PatientAvatarVignette({
   const isMiddleAged = age >= 45 && age < 60;
 
   // Determine current true neurological AVPU based on clinical phase
+  const isPostRceAwake = isPostRce && isConsciousPostRce(consciousness);
   const trueAvpu = isArrest
     ? 'U'
     : isPostRce
-    ? (consciousness.toLowerCase().includes('obedece') ? 'V' : (consciousness.toLowerCase().includes('dolor') ? 'P' : 'U'))
+    ? (isPostRceAwake ? 'A' : (consciousness.toLowerCase().includes('obedece') ? 'V' : (consciousness.toLowerCase().includes('dolor') ? 'P' : 'U')))
     : (consciousness.toLowerCase().includes('estupor') || consciousness.toLowerCase().includes('somnoliento')
       ? 'V'
       : (consciousness.toLowerCase().includes('inconsciente') ? 'U' : 'A'));
@@ -104,13 +106,13 @@ export default function PatientAvatarVignette({
     }
 
     if (isPostRce) {
-      if (consciousness.toLowerCase().includes('obedece')) {
-        showFeedback('🗣️ Paciente (débil): "...sí doctor... ¿dónde estoy?... me duele el pecho..."', 'success');
-        onLogInteraction('Paciente', '🗣️ Paciente responde débilmente tras RCE: "¿dónde estoy?... me duele el pecho".', 'info');
-        soundEngine.speak('Sí doctor... ¿dónde estoy?... me duele el pecho.', 'patient', currentCase?.patient?.gender);
+      if (isPostRceAwake || consciousness.toLowerCase().includes('obedece')) {
+        showFeedback('🗣️ Paciente (despierto/débil): "...sí doctor... ¿dónde estoy?... me siento mejor..."', 'success');
+        onLogInteraction('Paciente', '🗣️ Paciente despierto tras RCE: responde coherentemente y obedece órdenes.', 'info');
+        soundEngine.speak('Sí doctor... ¿dónde estoy?... me siento un poco mejor.', 'patient', currentCase?.patient?.gender);
       } else {
-        showFeedback('🔇 Paciente estuporoso post-paro: Emite quejidos incomprensibles ("...mmmh...").', 'warning');
-        onLogInteraction('Líder', '🗣️ Estímulo verbal post-paro ➔ Emite sonidos inespecíficos, no orienta.', 'warning');
+        showFeedback('🔇 Paciente estuporoso/comatoso post-paro: Emite quejidos incomprensibles ("...mmmh...").', 'warning');
+        onLogInteraction('Líder', '🗣️ Estímulo verbal post-paro ➔ No obedece órdenes (Candidato a MET/TTM).', 'warning');
         soundEngine.speak('Mmmh... mmm...', 'patient', currentCase?.patient?.gender);
       }
       return;
@@ -150,13 +152,13 @@ export default function PatientAvatarVignette({
     }
 
     if (isPostRce) {
-      if (consciousness.toLowerCase().includes('obedece')) {
-        showFeedback('🤝 Paciente aprieta débilmente su mano con esfuerzo (Fuerza 3/5).', 'success');
-        onLogInteraction('Líder', '🤝 Paciente aprieta la mano débilmente (Glasgow M6).', 'success');
-        soundEngine.speak('El paciente aprieta la mano débilmente.', 'system');
+      if (isPostRceAwake || consciousness.toLowerCase().includes('obedece')) {
+        showFeedback('🤝 Paciente despierto aprieta su mano firmemente (Obedece órdenes, Glasgow M6).', 'success');
+        onLogInteraction('Líder', '🤝 Paciente obedece órdenes motoras post-RCE (Glasgow M6: NO requiere TTM invasivo, prevenir fiebre).', 'success');
+        soundEngine.speak('El paciente aprieta su mano y obedece órdenes.', 'system');
       } else {
-        showFeedback('🤝 Paciente comatoso post-paro: No obedece órdenes de prensión.', 'warning');
-        onLogInteraction('Líder', '🤝 Respuesta motora post-paro: No obedece orden de prensión.', 'warning');
+        showFeedback('🤝 Paciente comatoso post-paro: No obedece órdenes de prensión (Indicación de MET/TTM).', 'warning');
+        onLogInteraction('Líder', '🤝 Respuesta motora post-paro: No obedece orden de prensión (Indicación de MET/TTM 32-36 °C).', 'warning');
         soundEngine.speak('No obedece órdenes motoras.', 'system');
       }
       return;

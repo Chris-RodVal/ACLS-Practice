@@ -29,6 +29,7 @@ export default function CommandConsole({
   onOpenAiEvaluation = () => {},
   aiScorePreview = null,
   hasTtm = false,
+  isConsciousPostRcePatient = false,
   onInitiateTtm = () => {},
   hasReferred = false,
   referralDestination = null,
@@ -176,17 +177,23 @@ export default function CommandConsole({
                 <button
                   onClick={() => setShowTtmMenu(!showTtmMenu)}
                   className={`w-full p-2 rounded-lg border text-center flex flex-col items-center justify-center gap-0.5 transition ${
-                    hasTtm
+                    hasTtm || isConsciousPostRcePatient
                       ? 'bg-cyan-950/90 border-cyan-400 text-cyan-200 shadow-sm shadow-cyan-500/30'
                       : 'bg-cyan-950/40 border-cyan-700 hover:bg-cyan-900/60 text-cyan-200'
                   }`}
-                  title="Manejo Específico de la Temperatura (MET 32-36 °C x 24h) en paciente comatoso"
+                  title={isConsciousPostRcePatient ? 'Paciente consciente: no requiere TTM invasivo, prevenir fiebre (<37.5°C)' : 'Manejo Específico de la Temperatura (MET 32-36 °C x 24h) en paciente comatoso'}
                 >
                   <span className="font-bold flex items-center gap-1">
                     <Thermometer className="w-3.5 h-3.5 text-cyan-400" />
-                    {hasTtm ? '3. MET Activo: 33°C ✓' : '3. Iniciar MET (32-36°C)'}
+                    {isConsciousPostRcePatient
+                      ? '3. Normotermia (Despierto) ✓'
+                      : hasTtm
+                      ? '3. MET Activo ✓'
+                      : '3. Iniciar MET (32-36°C)'}
                   </span>
-                  <span className="text-[10px] text-cyan-300">Neuroprotección 24h</span>
+                  <span className="text-[10px] text-cyan-300">
+                    {isConsciousPostRcePatient ? 'Sin TTM (Prevenir fiebre)' : 'Neuroprotección 24h'}
+                  </span>
                 </button>
 
                 {showTtmMenu && (
@@ -613,14 +620,14 @@ export default function CommandConsole({
                   <span className="text-[9px] text-teal-300/80 font-mono">Hallazgos Clave</span>
                 </button>
 
-                {/* 9. Investigar y Tratar Causas 5H y 5T */}
+                {/* 9. Investigar y Tratar Causas 6H y 5T */}
                 <button
                   onClick={onOpenHyt}
                   className="p-2 rounded-lg bg-amber-950/60 hover:bg-amber-900/80 active:scale-95 text-amber-200 border border-amber-700/60 transition flex flex-col items-center justify-center text-center gap-0.5 shadow-sm"
-                  title="Investigar y tratar causas reversibles (las 5 H y 5 T)"
+                  title="Investigar y tratar causas reversibles (las 6 H y 5 T)"
                 >
                   <Search className="w-4 h-4 text-amber-400" />
-                  <span className="text-xs font-bold font-mono">Tratar 5H/5T</span>
+                  <span className="text-xs font-bold font-mono">Tratar 6H/5T</span>
                   <span className="text-[9px] text-amber-400/90 font-mono">Tratamientos</span>
                 </button>
 
@@ -1164,7 +1171,7 @@ export default function CommandConsole({
             <div className="p-3.5 bg-indigo-950/80 border-b border-indigo-800/60 flex items-center justify-between text-indigo-200">
               <span className="font-bold flex items-center gap-2 text-sm">
                 <Syringe className="w-4 h-4 text-indigo-400" />
-                Fármacos Específicos ACLS / Causas 5H y 5T
+                Fármacos Específicos ACLS / Causas 6H y 5T
               </span>
               <button
                 onClick={() => setShowOtherDrugsMenu(false)}
@@ -1263,7 +1270,7 @@ export default function CommandConsole({
               >
                 <div className="flex items-center justify-between text-indigo-300 font-bold text-sm">
                   <span>🧪 Bicarbonato de Sodio 1 mEq/kg IV</span>
-                  <span className="text-[10px] text-cyan-400 font-normal">Acidosis / 5H</span>
+                  <span className="text-[10px] text-cyan-400 font-normal">Acidosis / 6H</span>
                 </div>
                 <span className="text-[10px] text-slate-300 mt-0.5">
                   Acidosis metabólica severa preexistente, hiperpotasemia o intoxicación por antidepresivos tricíclicos.
@@ -1279,7 +1286,7 @@ export default function CommandConsole({
               >
                 <div className="flex items-center justify-between text-indigo-300 font-bold text-sm">
                   <span>🩸 Glucosa al 50% IV (25 g Dextrosa Bolo)</span>
-                  <span className="text-[10px] text-emerald-400 font-normal">Hipoglicemia / 5H</span>
+                  <span className="text-[10px] text-emerald-400 font-normal">Hipoglicemia / 6H</span>
                 </div>
                 <span className="text-[10px] text-slate-300 mt-0.5">
                   Corrección rápida de hipoglicemia aguda severa (&lt; 70 mg/dL) o coma hipoglicémico.

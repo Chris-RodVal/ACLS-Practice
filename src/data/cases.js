@@ -1,4 +1,4 @@
-// Banco exhaustivo de 100 casos clínicos ACLS con aleatorización y diagnósticos etiológicos (5 H y 5 T)
+// Banco exhaustivo de 100 casos clínicos ACLS con aleatorización y diagnósticos etiológicos (6 H y 5 T)
 // Cumplimiento estricto de guías AHA ACLS 2020 / 2025
 // Patrón: Arritmia Inicial (Taqui/Bradi) -> Descompensación y PCR -> Reanimación -> RCE -> Cuidados Posparo
 
@@ -166,7 +166,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -241,7 +241,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "El paciente emite un jadeo agónico y pierde el conocimiento. El monitor muestra ritmo organizado taquicárdico pero NO TIENE PULSO (AESP).",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 14,
@@ -538,7 +538,7 @@ export const ACLS_CASES = [
       "etco2": 28,
       "rr": 28,
       "temp": 36.5,
-      "rhythm": "TVSP",
+      "rhythm": "TORSADES",
       "rhythmName": "Taquicardia Ventricular Polimorfa con pulso",
       "isStable": false,
       "stabilityReason": "Shock cardiogénico e isquemia aguda en curso.",
@@ -564,7 +564,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "desfibrilar"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -593,7 +593,7 @@ export const ACLS_CASES = [
     },
     "reversibleCause": "Oclusión coronaria aguda de la arteria coronaria derecha",
     "hytCategory": "Trombosis coronaria (IAM agudo)",
-    "teachingNotes": "Descarga precoz de 200J bifásica, reinicio inmediato de compresiones, Amiodarona 300mg y traslado urgente a pabellón de Hemodinamia (PCI).",
+    "teachingNotes": "En TV polimorfa inestable con pulso el desfibrilador no logra sincronizar de forma confiable sobre la onda R: se indica descarga no sincronizada de alta energía (200J). Al degenerar a FV, continuar RCP de inmediato, Amiodarona 300mg tras 3er choque y Hemodinamia urgente (ICP).",
     "clinicalExam": {
       "physical": {
         "pulmonary": "Crepitaciones en bases pulmonares.",
@@ -641,8 +641,8 @@ export const ACLS_CASES = [
       "etco2": 22,
       "rr": 30,
       "temp": 35.8,
-      "rhythm": "TSVP",
-      "rhythmName": "Taquicardia Sinusal / TSVP compensatoria",
+      "rhythm": "TAQUICARDIA_SINUSAL",
+      "rhythmName": "Taquicardia Sinusal Compensatoria por Hipovolemia",
       "isStable": false,
       "stabilityReason": "Shock hemorrágico grado IV.",
       "consciousness": "Somnoliento, obnubilado",
@@ -651,7 +651,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "El paciente vomita abundante sangre oscura, hace apnea y cae en AESP con complejos anchos sin pulso.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 9,
@@ -667,7 +667,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -743,7 +743,7 @@ export const ACLS_CASES = [
       "etco2": 20,
       "rr": 36,
       "temp": 36.6,
-      "rhythm": "TSVP",
+      "rhythm": "TAQUICARDIA_SINUSAL",
       "rhythmName": "Taquicardia Sinusal extrema reactiva",
       "isStable": false,
       "stabilityReason": "Shock obstructivo por neumotórax a tensión.",
@@ -753,7 +753,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "El paciente deja de respirar, la tráquea se desvía a izquierda y el pulso carotídeo desaparece bruscamente.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 10,
@@ -769,7 +769,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -855,7 +855,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "La paciente presenta un paro cardiorrespiratorio en AESP por colapso vasomotor y acidosis láctica.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 13,
@@ -947,7 +947,7 @@ export const ACLS_CASES = [
       "etco2": 28,
       "rr": 28,
       "temp": 36.6,
-      "rhythm": "FA_RVR",
+      "rhythm": "FA_PREEXCITADA",
       "rhythmName": "FA Preexcitada con conducción por haz accesorio",
       "isStable": false,
       "stabilityReason": "Inestabilidad hemodinámica extrema (QRS ancho irregular >220 lpm).",
@@ -985,7 +985,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -1001,7 +1001,7 @@ export const ACLS_CASES = [
       "consciousness": "Consciente posparo"
     },
     "reversibleCause": "Conducción anterógrada rápida por vía accesoria auriculoventricular",
-    "hytCategory": "Trombosis coronaria / Isquemia funcional",
+    "hytCategory": "Arritmia Genética / Vía Accesoria (Síndrome de WPW)",
     "teachingNotes": "En FA preexcitada, los bloqueadores del nodo AV (Adenosina, Verapamilo, Digoxina) están CONTRAINDICADOS porque inducen FV. Se debe cardiovertir precozmente.",
     "clinicalExam": {
       "physical": {
@@ -1153,7 +1153,7 @@ export const ACLS_CASES = [
       "etco2": 22,
       "rr": 30,
       "temp": 36.4,
-      "rhythm": "TSVP",
+      "rhythm": "TAQUICARDIA_SINUSAL",
       "rhythmName": "Taquicardia Sinusal compensatoria extrema",
       "isStable": false,
       "stabilityReason": "Shock obstructivo grave (Tríada de Beck clásica).",
@@ -1163,7 +1163,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "El paciente palidece bruscamente, cesa la respiración y el pulso se extingue por completo quedando en AESP.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 11,
@@ -1179,7 +1179,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -1255,7 +1255,7 @@ export const ACLS_CASES = [
       "etco2": 16,
       "rr": 38,
       "temp": 36,
-      "rhythm": "TSVP",
+      "rhythm": "TAQUICARDIA_SINUSAL",
       "rhythmName": "Taquicardia Sinusal de compensación",
       "isStable": false,
       "stabilityReason": "Shock hipovolémico y acidosis metabólica extrema.",
@@ -1265,7 +1265,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "El paciente entra en apnea por fatiga de músculos respiratorios y cae en AESP con complejos lentos sin pulso.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 9,
@@ -1281,7 +1281,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -1357,7 +1357,7 @@ export const ACLS_CASES = [
       "etco2": 24,
       "rr": 26,
       "temp": 35.7,
-      "rhythm": "TSVP",
+      "rhythm": "TAQUICARDIA_SINUSAL",
       "rhythmName": "Taquicardia Sinusal compensatoria de bajo gasto",
       "isStable": false,
       "stabilityReason": "Shock hipovolémico deshidratativo severo.",
@@ -1367,7 +1367,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "La paciente no responde a la llamada, el pulso radial y carotídeo se pierden y queda en AESP de bajo voltaje.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 10,
@@ -1383,7 +1383,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -1394,7 +1394,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -1562,7 +1562,7 @@ export const ACLS_CASES = [
       "etco2": 24,
       "rr": 34,
       "temp": 37,
-      "rhythm": "TSVP",
+      "rhythm": "TAQUICARDIA_SINUSAL",
       "rhythmName": "Taquicardia Sinusal con sobrecarga aguda de VD",
       "isStable": false,
       "stabilityReason": "Shock obstructivo severo e hipoxemia refractaria.",
@@ -1588,7 +1588,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -1778,7 +1778,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "Los complejos QRS se ensanchan progresivamente hasta perder el pulso carotídeo, quedando en AESP lenta.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 10,
@@ -1870,8 +1870,8 @@ export const ACLS_CASES = [
       "etco2": 25,
       "rr": 22,
       "temp": 37.4,
-      "rhythm": "TVSP",
-      "rhythmName": "Taquicardia de QRS Ancho por Bloqueo de Canales de Na+",
+      "rhythm": "TV_MONOMORFA",
+      "rhythmName": "Taquicardia Ventricular de QRS Ancho por Bloqueo de Canales de Na+",
       "isStable": false,
       "stabilityReason": "Toxicidad cardiovascular grave por tricíclicos.",
       "consciousness": "Estuporosa, post-ictal",
@@ -1973,7 +1973,7 @@ export const ACLS_CASES = [
       "etco2": 18,
       "rr": 36,
       "temp": 36.5,
-      "rhythm": "TSVP",
+      "rhythm": "TAQUICARDIA_SINUSAL",
       "rhythmName": "Taquicardia Sinusal refleja extrema por vasodilatación",
       "isStable": false,
       "stabilityReason": "Shock anafiláctico fulminante.",
@@ -1983,7 +1983,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "El paciente cierra la vía aérea por angioedema masivo, se torna cianótico negruzco y pierde el pulso carotídeo en AESP.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 8,
@@ -1999,7 +1999,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -2055,7 +2055,7 @@ export const ACLS_CASES = [
   },
   {
     "id": "caso-21",
-    "title": "Caso 21: Neumotórax a Tensión Espontáneo con TSV que degenera a AESP",
+    "title": "Caso 21: Neumotórax a Tensión Espontáneo con Taquicardia Sinusal que degenera a AESP",
     "type": "taquicardia",
     "arrestType": "AESP",
     "isShockable": false,
@@ -2075,7 +2075,7 @@ export const ACLS_CASES = [
       "etco2": 21,
       "rr": 34,
       "temp": 36.6,
-      "rhythm": "TSVP",
+      "rhythm": "TAQUICARDIA_SINUSAL",
       "rhythmName": "Taquicardia Sinusal refleja",
       "isStable": false,
       "stabilityReason": "Shock obstructivo por neumotórax hipertensivo.",
@@ -2085,7 +2085,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "El paciente se torna cianótico, su tráquea se desvía visiblemente a la derecha y cesa el pulso carotídeo en AESP.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 9,
@@ -2101,7 +2101,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -2112,7 +2112,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -2177,7 +2177,7 @@ export const ACLS_CASES = [
       "etco2": 19,
       "rr": 32,
       "temp": 35.8,
-      "rhythm": "TSVP",
+      "rhythm": "TAQUICARDIA_SINUSAL",
       "rhythmName": "Taquicardia Sinusal compensatoria de shock hemorrágico",
       "isStable": false,
       "stabilityReason": "Shock hipovolémico grado IV.",
@@ -2187,7 +2187,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "El paciente cae en apnea y paro cardiorrespiratorio en AESP por desangramiento intratorácico.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 8,
@@ -2203,7 +2203,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -2279,8 +2279,8 @@ export const ACLS_CASES = [
       "etco2": 20,
       "rr": 28,
       "temp": 35.5,
-      "rhythm": "TSVP",
-      "rhythmName": "Taquicardia refleja extrema por colapso circulatorio",
+      "rhythm": "TAQUICARDIA_SINUSAL",
+      "rhythmName": "Taquicardia Sinusal Refleja Extrema por Colapso Circulatorio",
       "isStable": false,
       "stabilityReason": "Shock hemorrágico cataclísmico por rotura vascular.",
       "consciousness": "Obnubilado, pálido como el papel",
@@ -2289,7 +2289,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "El abdomen se distiende visiblemente, el pulso carotídeo se desvanece y el monitor queda en AESP bradicárdica agónica.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 9,
@@ -2305,7 +2305,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -2381,7 +2381,7 @@ export const ACLS_CASES = [
       "etco2": 26,
       "rr": 30,
       "temp": 39.4,
-      "rhythm": "TVSP",
+      "rhythm": "TORSADES",
       "rhythmName": "TV Polimorfa / Taquicardia Ventricular Brugada",
       "isStable": false,
       "stabilityReason": "Inestabilidad hemodinámica y riesgo inminente de muerte súbita arrítmica.",
@@ -2407,7 +2407,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "desfibrilar"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -2419,7 +2419,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -2494,7 +2494,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "La paciente presenta un colapso cardiovascular abrupto, hace apnea y el monitor registra AESP taquicárdica sin pulso.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 12,
@@ -2906,7 +2906,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "La paciente entra en apnea, el pulso carotídeo se pierde por completo y queda en AESP con complejos lentos.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 10,
@@ -3113,7 +3113,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "El paciente emite un quejido, vomita, pierde el tono postural y cae en AESP sin pulso carotídeo.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 11,
@@ -3216,7 +3216,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "La presión de pulso se estrecha a cero, la paciente pierde la consciencia y queda en AESP bradicárdica.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 10,
@@ -3244,7 +3244,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -3422,7 +3422,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "El paciente presenta apnea por compromiso de músculos intercostales y cae en AESP bradicárdica.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 10,
@@ -3732,7 +3732,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "El paciente no responde al estímulo doloroso, el pulso carotídeo se extingue y queda en AESP con complejos anchos.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 9,
@@ -3760,7 +3760,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -3863,7 +3863,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -4070,7 +4070,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -4145,7 +4145,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "La paciente deja de responder al dolor, pierde el pulso carotídeo y entra en paro cardiorrespiratorio en AESP.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 10,
@@ -4248,7 +4248,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "El pulso carotídeo desaparece mientras se retira la ropa mojada y queda en AESP bradicárdica.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 8,
@@ -4379,7 +4379,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -4454,7 +4454,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "El paciente entra en apnea, el pulso desaparece de forma instantánea y el monitor registra AESP con complejos lentos de bajo voltaje.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 7,
@@ -4632,7 +4632,7 @@ export const ACLS_CASES = [
     "id": "caso-46",
     "title": "Caso 46: Síndrome Post-RTU de Próstata por Hiponatremia Dilucional Aguda con AESP",
     "type": "bradicardia",
-    "arrestType": "ASISTOLIA",
+    "arrestType": "AESP",
     "isShockable": false,
     "difficulty": "Avanzado",
     "patient": {
@@ -4660,14 +4660,14 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "El paciente presenta una nueva convulsión con paro respiratorio y el monitor cae en Asistolia plana.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 42,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 8,
       "rr": 0,
       "temp": 35.7,
-      "rhythm": "ASISTOLIA",
-      "rhythmName": "Asistolia (Línea Plana)",
+      "rhythm": "AESP",
+      "rhythmName": "Actividad Eléctrica Sin Pulso (AESP)",
       "pulsePresent": false,
       "consciousness": "Inconsciente en paro por síndrome RTU"
     },
@@ -4791,7 +4791,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -4866,7 +4866,7 @@ export const ACLS_CASES = [
     },
     "degenerationMessage": "La paciente presenta un paro respiratorio definitivo y el monitor entra en AESP de bajo voltaje.",
     "arrestVitals": {
-      "hr": 0,
+      "hr": 46,
       "bp": "0/0",
       "spo2": 0,
       "etco2": 9,
@@ -5100,7 +5100,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -5294,7 +5294,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -5418,7 +5419,7 @@ export const ACLS_CASES = [
       "etco2": 40,
       "rr": 14,
       "temp": 36.3,
-      "rhythm": "FIBRILACION_AURICULAR",
+      "rhythm": "FA_RVR",
       "rhythmName": "Fibrilación Auricular con cubeta digitálica y control de frecuencia",
       "pulsePresent": true,
       "consciousness": "Comatoso, candidato a TTM y anticuerpos Fab anti-digoxina"
@@ -5521,7 +5522,7 @@ export const ACLS_CASES = [
       "etco2": 41,
       "rr": 12,
       "temp": 32.4,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal con atenuación de ondas J post-recalentamiento",
       "pulsePresent": true,
       "consciousness": "Comatoso, recalentamiento activo continuo en UCI"
@@ -5623,7 +5624,7 @@ export const ACLS_CASES = [
       "etco2": 39,
       "rr": 14,
       "temp": 36,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Normal tras Naloxona y Oxigenación",
       "pulsePresent": true,
       "consciousness": "Comatoso, intubado, respuesta pupilar recuperada"
@@ -5703,7 +5704,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -5827,7 +5829,7 @@ export const ACLS_CASES = [
       "etco2": 41,
       "rr": 14,
       "temp": 36.5,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal con acortamiento del QT post-Sulfato de Magnesio",
       "pulsePresent": true,
       "consciousness": "Comatosa, candidata a TTM"
@@ -5907,7 +5909,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -5928,7 +5931,7 @@ export const ACLS_CASES = [
       "etco2": 38,
       "rr": 14,
       "temp": 36.8,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal con vía aérea asegurada y PA estabilizada",
       "pulsePresent": true,
       "consciousness": "Comatoso, intubado con tubo #7.5 vía cricotiroidotomía/quirúrgica a UCI"
@@ -5983,7 +5986,7 @@ export const ACLS_CASES = [
       "etco2": 30,
       "rr": 26,
       "temp": 39.4,
-      "rhythm": "TV_MONOMORFA",
+      "rhythm": "TORSADES",
       "rhythmName": "Taquicardia Ventricular Polimorfa con Elevación de ST en V1-V2 (Patrón Brugada Tipo 1 en aleta de tiburón)",
       "isStable": false,
       "stabilityReason": "Hipotensión sintomática (82/52), síncope recurrente y arritmia ventricular.",
@@ -6009,7 +6012,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "desfibrilar"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -6031,7 +6034,7 @@ export const ACLS_CASES = [
       "etco2": 42,
       "rr": 14,
       "temp": 37.5,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal con Patrón Brugada Tipo 1 persistente en V1-V2",
       "pulsePresent": true,
       "consciousness": "Comatoso, candidato a TTM y antipiréticos agresivos"
@@ -6133,7 +6136,7 @@ export const ACLS_CASES = [
       "etco2": 40,
       "rr": 14,
       "temp": 36.2,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Regular tras corrección de glicemia y RCP",
       "pulsePresent": true,
       "consciousness": "Recupera apertura ocular y respuesta a la voz (Glasgow 10)"
@@ -6213,7 +6216,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -6234,7 +6238,7 @@ export const ACLS_CASES = [
       "etco2": 38,
       "rr": 14,
       "temp": 36.1,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal con soporte inotrópico y preparación quirúrgica",
       "pulsePresent": true,
       "consciousness": "Comatoso, intubado, traslado urgente a Pabellón Cardíaco"
@@ -6337,7 +6341,7 @@ export const ACLS_CASES = [
       "etco2": 42,
       "rr": 14,
       "temp": 36.8,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal con ondas Q profundas y criterios de Cornell para HVI",
       "pulsePresent": true,
       "consciousness": "Comatoso, candidato a TTM y estudio electrofisiológico/CDI"
@@ -6417,7 +6421,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -6438,7 +6443,7 @@ export const ACLS_CASES = [
       "etco2": 40,
       "rr": 14,
       "temp": 37,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Normal tras Toracocentesis Descompresiva",
       "pulsePresent": true,
       "consciousness": "Sedada, intubada, pleurostomía con trampa de agua instalada"
@@ -6518,7 +6523,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -6539,7 +6545,7 @@ export const ACLS_CASES = [
       "etco2": 41,
       "rr": 14,
       "temp": 36.4,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal con recuperación hemodinámica post-evacuación pericárdica",
       "pulsePresent": true,
       "consciousness": "Bajo sedación y analgesia en ventilación mecánica protegida"
@@ -6594,7 +6600,7 @@ export const ACLS_CASES = [
       "etco2": 30,
       "rr": 26,
       "temp": 36.6,
-      "rhythm": "TAQUICARDIA_SUPRAVENTRICULAR",
+      "rhythm": "TSVP",
       "rhythmName": "Taquicardia por Reentrada Nodal AV (AVNRT) a 225 lpm con Infradesnivel ST",
       "isStable": false,
       "stabilityReason": "Hipotensión sintomática (78/48), dolor isquémico torácico anginoso y lipotimia.",
@@ -6632,7 +6638,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -6642,7 +6648,7 @@ export const ACLS_CASES = [
       "etco2": 43,
       "rr": 14,
       "temp": 36.4,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Regular con resolución del infradesnivel ST",
       "pulsePresent": true,
       "consciousness": "Despierta progresivamente, responde a la voz (Glasgow 13)"
@@ -6723,7 +6729,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -6848,7 +6854,7 @@ export const ACLS_CASES = [
       "etco2": 41,
       "rr": 14,
       "temp": 36.5,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal con normalización del intervalo QT post-Gluconato de Calcio",
       "pulsePresent": true,
       "consciousness": "Comatosa, intubada, reposición continua de calcio y magnesio EV"
@@ -6928,7 +6934,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -7029,7 +7036,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -7050,7 +7058,7 @@ export const ACLS_CASES = [
       "etco2": 39,
       "rr": 12,
       "temp": 36.8,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Normal tras Descompresión de Auto-PEEP y Broncodilatación",
       "pulsePresent": true,
       "consciousness": "Comatoso, bajo sedo-relajación profunda en ventilación mecánica con tiempo espiratorio prolongado"
@@ -7105,7 +7113,7 @@ export const ACLS_CASES = [
       "etco2": 32,
       "rr": 24,
       "temp": 36.6,
-      "rhythm": "FLUTTER_AURICULAR",
+      "rhythm": "FLUTTER",
       "rhythmName": "Flutter Auricular Típico con Conducción AV 2:1 fija (ondas F en dientes de sierra)",
       "isStable": false,
       "stabilityReason": "Hipotensión sintomática (84/52), dolor anginoso e insuficiencia cardíaca aguda.",
@@ -7153,7 +7161,7 @@ export const ACLS_CASES = [
       "etco2": 42,
       "rr": 14,
       "temp": 36.3,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Regular tras cardioversión eléctrica sincronizada",
       "pulsePresent": true,
       "consciousness": "Comatoso post-paro, candidato a TTM"
@@ -7208,7 +7216,7 @@ export const ACLS_CASES = [
       "etco2": 22,
       "rr": 10,
       "temp": 36,
-      "rhythm": "BLOQUEO_AV_3",
+      "rhythm": "BAV_3",
       "rhythmName": "Bloqueo Auriculoventricular Completo (3er Grado) con Escape Idioventricular Lento",
       "isStable": false,
       "stabilityReason": "Hipotensión severa (64/36), bradicardia extrema refractaria a atropina y síncope inminente.",
@@ -7246,7 +7254,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -7256,7 +7264,7 @@ export const ACLS_CASES = [
       "etco2": 41,
       "rr": 14,
       "temp": 36.2,
-      "rhythm": "RITMO_MARCAPASOS",
+      "rhythm": "PACED",
       "rhythmName": "Ritmo Estimulado por Marcapasos Transitorio con Captura Eléctrica y Mecánica 100%",
       "pulsePresent": true,
       "consciousness": "Recupera conciencia tras captura efectiva de marcapasos (Glasgow 14)"
@@ -7359,7 +7367,7 @@ export const ACLS_CASES = [
       "etco2": 42,
       "rr": 14,
       "temp": 36.5,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal con onda delta típica y PR corto (Patrón WPW basal)",
       "pulsePresent": true,
       "consciousness": "Comatoso post-reanimación, candidato a TTM y ablación por radiofrecuencia"
@@ -7414,7 +7422,7 @@ export const ACLS_CASES = [
       "etco2": 26,
       "rr": 22,
       "temp": 36.8,
-      "rhythm": "RITMO_SINOVENTRICULAR",
+      "rhythm": "SINE_WAVE",
       "rhythmName": "Ritmo Sinoventricular con QRS ensanchado en onda sinusoidal y T picadas gigantes",
       "isStable": false,
       "stabilityReason": "Hiperpotasemia potencialmente letal (K+ 8.9), hipotensión (74/40) y pre-paro cardíaco.",
@@ -7462,7 +7470,7 @@ export const ACLS_CASES = [
       "etco2": 41,
       "rr": 14,
       "temp": 36.5,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal con QRS estrechado post-Gluconato de Calcio, Insulina/Glucosa y Bicarbonato",
       "pulsePresent": true,
       "consciousness": "Comatoso, intubado, conectado a hemodiálisis de emergencia en UCI"
@@ -7564,7 +7572,7 @@ export const ACLS_CASES = [
       "etco2": 40,
       "rr": 14,
       "temp": 34,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Regular tras despeje de vía aérea, ventilación O2 100% y RCP",
       "pulsePresent": true,
       "consciousness": "Comatoso, candidato a TTM activo en UCI"
@@ -7666,7 +7674,7 @@ export const ACLS_CASES = [
       "etco2": 41,
       "rr": 14,
       "temp": 36.5,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal con reversión de broncorrea tras Atropinización agresiva y Pralidoxima",
       "pulsePresent": true,
       "consciousness": "Comatoso, intubado, infusión de atropina continua en UCI"
@@ -7746,7 +7754,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -7767,7 +7776,7 @@ export const ACLS_CASES = [
       "etco2": 39,
       "rr": 14,
       "temp": 36.2,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal con drenaje pericárdico de rescate y traslado inmediato a Cirugía Cardíaca",
       "pulsePresent": true,
       "consciousness": "Comatoso, intubado, traslado emergente a pabellón"
@@ -7870,7 +7879,7 @@ export const ACLS_CASES = [
       "etco2": 43,
       "rr": 14,
       "temp": 36.5,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Regular tras desfibrilación precoz con 200J bifásicos",
       "pulsePresent": true,
       "consciousness": "Comatoso, candidato a TTM y reposición masiva de fluidos por rabdomiólisis"
@@ -7950,7 +7959,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -8026,7 +8036,7 @@ export const ACLS_CASES = [
       "etco2": 15,
       "rr": 32,
       "temp": 38.6,
-      "rhythm": "FIBRILACION_AURICULAR",
+      "rhythm": "FA_RVR",
       "rhythmName": "Fibrilación Auricular con Respuesta Ventricular Rápida e Isquemia Subendocárdica",
       "isStable": false,
       "stabilityReason": "Shock séptico refractario (64/36), acidosis láctica extrema y abdomen agudo quirúrgico.",
@@ -8072,7 +8082,7 @@ export const ACLS_CASES = [
       "etco2": 37,
       "rr": 16,
       "temp": 37.8,
-      "rhythm": "FIBRILACION_AURICULAR",
+      "rhythm": "FA_RVR",
       "rhythmName": "Fibrilación Auricular con soporte de Noradrenalina, Bicarbonato y laparotomía de rescate",
       "pulsePresent": true,
       "consciousness": "Comatoso, intubado, laparotomía exploradora urgente en pabellón"
@@ -8127,7 +8137,7 @@ export const ACLS_CASES = [
       "etco2": 26,
       "rr": 8,
       "temp": 36.6,
-      "rhythm": "TV_MONOMORFA",
+      "rhythm": "TORSADES",
       "rhythmName": "Taquicardia Ventricular Polimórfica Instantánea post-impacto precordial",
       "isStable": false,
       "stabilityReason": "Colapso mecánico-eléctrico primario, hipotensión y degeneración a FV inminente.",
@@ -8153,7 +8163,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "desfibrilar"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -8165,7 +8175,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -8175,7 +8185,7 @@ export const ACLS_CASES = [
       "etco2": 43,
       "rr": 14,
       "temp": 36.4,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Normal tras desfibrilación con DEA en < 2 minutos",
       "pulsePresent": true,
       "consciousness": "Recupera conciencia rápidamente, orientado (Glasgow 15)"
@@ -8255,7 +8265,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -8379,7 +8390,7 @@ export const ACLS_CASES = [
       "etco2": 42,
       "rr": 14,
       "temp": 36.4,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal con onda T bifásica ancha y QTc 560 ms post-Sulfato de Magnesio",
       "pulsePresent": true,
       "consciousness": "Comatosa, candidata a TTM, betabloqueadores no selectivos (Nadolol/Propranolol) y CDI"
@@ -8482,7 +8493,7 @@ export const ACLS_CASES = [
       "etco2": 41,
       "rr": 14,
       "temp": 36.2,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Regular tras Sulfato de Magnesio 2g IV y reposición de potasio",
       "pulsePresent": true,
       "consciousness": "Comatoso, candidato a TTM y suplementación electrolítica masiva"
@@ -8562,7 +8573,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -8766,7 +8778,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -8889,7 +8902,7 @@ export const ACLS_CASES = [
       "etco2": 40,
       "rr": 14,
       "temp": 36.2,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Regular tras Hidroxocobalamina (Cyanokit 5g IV) y ventilación con O2 100%",
       "pulsePresent": true,
       "consciousness": "Comatoso, intubado, traslado a Centro de Toxicología / UCI"
@@ -8982,7 +8995,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -8992,7 +9005,7 @@ export const ACLS_CASES = [
       "etco2": 41,
       "rr": 14,
       "temp": 36.4,
-      "rhythm": "RITMO_MARCAPASOS",
+      "rhythm": "PACED",
       "rhythmName": "Ritmo de Marcapasos Transcutáneo con Captura 100% a 70 lpm y 75 mA",
       "pulsePresent": true,
       "consciousness": "Recupera la conciencia tras estimulación ventricular sostenida (Glasgow 14)"
@@ -9072,7 +9085,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -9196,7 +9210,7 @@ export const ACLS_CASES = [
       "etco2": 42,
       "rr": 14,
       "temp": 36.5,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Regular con conducción normal post-desfibrilación y Verapamilo",
       "pulsePresent": true,
       "consciousness": "Comatoso, candidato a TTM y ablación electrofisiológica por catéter"
@@ -9276,7 +9290,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -9297,7 +9312,7 @@ export const ACLS_CASES = [
       "etco2": 40,
       "rr": 14,
       "temp": 36.5,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Normal tras desinsuflación peritoneal inmediata de CO2 y apertura de trócares",
       "pulsePresent": true,
       "consciousness": "Bajo sedación y relajación neuromuscular en pabellón"
@@ -9455,7 +9470,7 @@ export const ACLS_CASES = [
       "etco2": 20,
       "rr": 8,
       "temp": 36.1,
-      "rhythm": "BLOQUEO_AV_3",
+      "rhythm": "BAV_3",
       "rhythmName": "Bloqueo AV Completo Trifascicular con Escape Ventricular Lento (QRS muy ancho aberrante)",
       "isStable": false,
       "stabilityReason": "Hipotensión severa (62/34), bradicardia extrema refractaria y crisis de Stokes-Adams.",
@@ -9493,7 +9508,7 @@ export const ACLS_CASES = [
         "identificar_rce",
         "tomar_pa",
         "ecg_12_derivaciones",
-        "ttm"
+        "prevencion_fiebre"
       ]
     },
     "rceVitals": {
@@ -9503,7 +9518,7 @@ export const ACLS_CASES = [
       "etco2": 41,
       "rr": 14,
       "temp": 36.3,
-      "rhythm": "RITMO_MARCAPASOS",
+      "rhythm": "PACED",
       "rhythmName": "Ritmo de Marcapasos Transcutáneo con Captura Completa a 70 lpm",
       "pulsePresent": true,
       "consciousness": "Recupera la vigilia, orientado (Glasgow 14)"
@@ -9583,7 +9598,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -9609,8 +9625,8 @@ export const ACLS_CASES = [
       "pulsePresent": true,
       "consciousness": "Comatoso, intubado, traslado prioritario a UCI"
     },
-    "reversibleCause": "Hipertermia extrema ambiental por esfuerzo con rabdomiólisis e hipovolemia crítica (Hipotermia / Hipertermia / Hipovolemia)",
-    "hytCategory": "Hipotermia / Hipertermia extrema",
+    "reversibleCause": "Hipertermia ambiental extrema (41.8 °C) con rabdomiólisis masiva, hiperkalemia (K+ 6.9 mEq/L) e hipovolemia crítica",
+    "hytCategory": "Hiperkalemia / Hipovolemia (Golpe de Calor con Rabdomiólisis)",
     "teachingNotes": "En el golpe de calor la medida más urgente es el enfriamiento rápido inmediato (inmersión en agua fría o compresas de hielo y ventilación) para descender la temperatura a < 39°C en < 30 minutos.",
     "clinicalExam": {
       "physical": {
@@ -9685,7 +9701,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -9787,7 +9803,8 @@ export const ACLS_CASES = [
       "initialExpected": [
         "oxigeno",
         "monitor",
-        "via_iv"
+        "via_iv",
+        "tratar_causa_subyacente"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -9863,7 +9880,7 @@ export const ACLS_CASES = [
       "etco2": 28,
       "rr": 28,
       "temp": 36.6,
-      "rhythm": "TV_MONOMORFA",
+      "rhythm": "TORSADES",
       "rhythmName": "Taquicardia Ventricular Polimorfa Inestable con bajo voltaje difuso",
       "isStable": false,
       "stabilityReason": "Hipotensión severa (76/48), miocardiopatía dilatada tóxica terminal e inestabilidad ventricular.",
@@ -9889,7 +9906,7 @@ export const ACLS_CASES = [
         "oxigeno",
         "monitor",
         "via_iv",
-        "cardioversion_sincronizada"
+        "desfibrilar"
       ],
       "arrestExpected": [
         "iniciar_rcp",
@@ -9911,7 +9928,7 @@ export const ACLS_CASES = [
       "etco2": 41,
       "rr": 14,
       "temp": 36.3,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Regular con soporte inotrópico de Milrinona y candidato a asistencia ventricular",
       "pulsePresent": true,
       "consciousness": "Comatosa, intubada, traslado a UCI Cardiológica"
@@ -9966,7 +9983,7 @@ export const ACLS_CASES = [
       "etco2": 28,
       "rr": 32,
       "temp": 40.2,
-      "rhythm": "FIBRILACION_AURICULAR",
+      "rhythm": "FA_RVR",
       "rhythmName": "Fibrilación Auricular con Respuesta Ventricular Rápida e Infradesnivel ST",
       "isStable": false,
       "stabilityReason": "Tormenta tiroidea descompensada (Score Burch-Wartofsky > 65), shock hiperdinámico e insuficiencia cardíaca de alto gasto.",
@@ -10117,7 +10134,7 @@ export const ACLS_CASES = [
       "etco2": 41,
       "rr": 14,
       "temp": 36.2,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Regular tras Naloxona, Sulfato de Magnesio y desfibrilación precoz",
       "pulsePresent": true,
       "consciousness": "Comatoso, candidato a TTM y monitoreo de arritmias por vida media prolongada de metadona"
@@ -10219,7 +10236,7 @@ export const ACLS_CASES = [
       "etco2": 41,
       "rr": 14,
       "temp": 36.2,
-      "rhythm": "RITMO_SINUSAL",
+      "rhythm": "SINUSAL",
       "rhythmName": "Ritmo Sinusal Regular tras ventilación mecánica con O2 al 100% hiperbárico programado",
       "pulsePresent": true,
       "consciousness": "Comatosa, intubada, traslado a Unidad de Medicina Hiperbárica / UCI"

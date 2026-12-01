@@ -55,7 +55,7 @@ export default function ClinicalExamModal({
             </div>
             <div>
               <div className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold">
-                DIAGNÓSTICO ETIOLÓGICO Y CAUSAS REVERSIBLES (5 H Y 5 T)
+                DIAGNÓSTICO ETIOLÓGICO Y CAUSAS REVERSIBLES (6 H Y 5 T)
               </div>
               <h2 className="text-sm font-bold text-white font-mono">
                 Exploración Clínica Dirigida, POCUS y Laboratorio
@@ -281,7 +281,7 @@ export default function ClinicalExamModal({
         {/* Footer */}
         <div className="p-3 border-t border-slate-800 bg-[#0E1524] flex items-center justify-between text-xs font-mono">
           <span className="text-slate-400">
-            Utiliza estos hallazgos para orientar el tratamiento de las <strong>5 H y 5 T</strong> del algoritmo ACLS.
+            Utiliza estos hallazgos para orientar el tratamiento de las <strong>6 H y 5 T</strong> del algoritmo ACLS.
           </span>
           <button
             onClick={onClose}

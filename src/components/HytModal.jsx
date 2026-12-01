@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { X, Search, CheckCircle2, ShieldAlert, Sparkles, Droplets, Wind, Zap, Thermometer, Syringe, HeartCrack } from 'lucide-react';
+import { doesCauseMatchCase } from '../services/clinicalEngine';
 
 export default function HytModal({
   isOpen,
@@ -15,9 +16,9 @@ export default function HytModal({
       id: 'hipovolemia',
       name: 'Hipovolemia',
       desc: 'Pérdida aguda de sangre o fluidos (ej: hemorragia postquirúrgica, deshidratación). Colapso venoso.',
-      actionText: 'Pasar Bolo Rápido de Cristaloides (1000 ml SF)',
+      actionText: 'Pasar Bolo Rápido de Cristaloides (1000 ml Ringer / SF)',
       icon: Droplets,
-      isCorrectForCase: currentCase?.hytCategory?.toLowerCase().includes('hipovolemia')
+      isCorrectForCase: doesCauseMatchCase('hipovolemia', currentCase)
     },
     {
       id: 'hipoxia',
@@ -25,23 +26,23 @@ export default function HytModal({
       desc: 'Asfixia, insuficiencia ventilatoria severa, tórax silente o fallo en vía aérea.',
       actionText: 'Oxigenación al 100% y Ventilación con Presión Positiva / TET',
       icon: Wind,
-      isCorrectForCase: currentCase?.hytCategory?.toLowerCase().includes('hipoxia')
+      isCorrectForCase: doesCauseMatchCase('hipoxia', currentCase)
     },
     {
       id: 'hidrogeniones',
       name: 'Hidrogeniones (Acidosis severa)',
-      desc: 'Acidosis metabólica extrema (pH < 7.10, Cetoacidosis, shock séptico refractario).',
+      desc: 'Acidosis metabólica extrema (pH < 7.10, Cetoacidosis, shock séptico refractario, hiponatremia severa).',
       actionText: 'Administrar Bicarbonato de Sodio 8.4% (1 mEq/kg IV)',
       icon: Syringe,
-      isCorrectForCase: currentCase?.hytCategory?.toLowerCase().includes('hidrogeniones') || currentCase?.hytCategory?.toLowerCase().includes('acidosis')
+      isCorrectForCase: doesCauseMatchCase('hidrogeniones', currentCase)
     },
     {
       id: 'hiperkalemia',
-      name: 'Hipo / Hiperkalemia',
-      desc: 'ERC en diálisis, ondas T acuminadas picadas y QRS muy ancho aberrante.',
+      name: 'Hipo / Hiperkalemia y Electrolitos',
+      desc: 'ERC en diálisis, rabdomiólisis, ondas T acuminadas picadas y QRS ancho, o hipokalemia/hipomagnesemia/hipocalcemia.',
       actionText: 'Administrar Gluconato de Calcio al 10% (10 ml IV en 3 min)',
       icon: Zap,
-      isCorrectForCase: currentCase?.hytCategory?.toLowerCase().includes('hiperkalemia')
+      isCorrectForCase: doesCauseMatchCase('hiperkalemia', currentCase)
     },
     {
       id: 'hipotermia',
@@ -49,15 +50,15 @@ export default function HytModal({
       desc: 'Temperatura central < 32°C, ondas J de Osborn, rigidez miocárdica.',
       actionText: 'Iniciar Recalentamiento Activo Central y Sueros Tibios',
       icon: Thermometer,
-      isCorrectForCase: currentCase?.hytCategory?.toLowerCase().includes('hipotermia')
+      isCorrectForCase: doesCauseMatchCase('hipotermia', currentCase)
     },
     {
       id: 'hipoglicemia',
       name: 'Hipoglicemia Severa',
-      desc: 'Glucemia capilar < 60 mg/dL, diaforesis fría, neuroglucopenia extrema o coma.',
+      desc: 'Glucemia capilar < 70 mg/dL, diaforesis fría, neuroglucopenia extrema o coma.',
       actionText: 'Administrar Bolo de Glucosa al 50% IV (25 g Dextrosa) / Suero Glucosado',
       icon: Syringe,
-      isCorrectForCase: currentCase?.hytCategory?.toLowerCase().includes('hipoglicemia') || currentCase?.clinicalExam?.labs?.glucose?.toLowerCase().includes('hipoglicemia')
+      isCorrectForCase: doesCauseMatchCase('hipoglicemia', currentCase)
     }
   ];
 
@@ -68,39 +69,39 @@ export default function HytModal({
       desc: 'Asimetría ventilatoria, murmullo pulmonar ausente, ingurgitación yugular y timpanismo.',
       actionText: 'Toracocentesis con Aguja (2do EIC - LMC) / Descompresión',
       icon: Wind,
-      isCorrectForCase: currentCase?.hytCategory?.toLowerCase().includes('neumotórax') || currentCase?.hytCategory?.toLowerCase().includes('neumotorax')
+      isCorrectForCase: doesCauseMatchCase('neumotorax', currentCase)
     },
     {
       id: 'taponamiento',
-      name: 'Taponamiento Cardíaco',
-      desc: 'Tríada de Beck: Ruidos cardíacos velados, hipotensión extrema, ingurgitación yugular.',
-      actionText: 'Pericardiocentesis Subxifoidea de Rescate',
+      name: 'Taponamiento Cardíaco / Obstructivo',
+      desc: 'Tríada de Beck: Ruidos cardíacos velados, hipotensión extrema, ingurgitación yugular o compresión VCI.',
+      actionText: 'Pericardiocentesis Subxifoidea / Descompresión de Rescate',
       icon: HeartCrack,
-      isCorrectForCase: currentCase?.hytCategory?.toLowerCase().includes('taponamiento')
+      isCorrectForCase: doesCauseMatchCase('taponamiento', currentCase)
     },
     {
       id: 'toxicos',
       name: 'Tóxicos / Sobredosis',
-      desc: 'Intoxicación por betabloqueadores, calcioantagonistas, antidepresivos tricíclicos, etc.',
-      actionText: 'Administrar Antídoto Específico / Glucagón / Calcio / Lavado',
+      desc: 'Intoxicación por betabloqueadores, calcioantagonistas, antidepresivos tricíclicos, opioides, CO, cianuro, etc.',
+      actionText: 'Administrar Antídoto Específico (Glucagón / Naloxona / Calcio / Bicarbonato)',
       icon: Syringe,
-      isCorrectForCase: currentCase?.hytCategory?.toLowerCase().includes('tóxicos') || currentCase?.hytCategory?.toLowerCase().includes('toxicos')
+      isCorrectForCase: doesCauseMatchCase('toxicos', currentCase)
     },
     {
       id: 'trombosis_coronaria',
       name: 'Trombosis Coronaria (IAMCEST)',
-      desc: 'Síndrome coronario agudo, dolor isquémico opresivo, elevación previa del ST.',
+      desc: 'Síndrome coronario agudo, dolor isquémico opresivo, elevación del ST o complicación mecánica.',
       actionText: 'Activar Angioplastia Coronaria de Emergencia (Hemodinamia / PCI)',
       icon: Zap,
-      isCorrectForCase: currentCase?.hytCategory?.toLowerCase().includes('coronaria')
+      isCorrectForCase: doesCauseMatchCase('trombosis_coronaria', currentCase)
     },
     {
       id: 'trombosis_pulmonar',
       name: 'Trombosis Pulmonar (TEP Masivo)',
-      desc: 'Colapso súbito, shock obstructivo, sobrecarga aguda de ventrículo derecho (S1Q3T3).',
+      desc: 'Colapso súbito, shock obstructivo, sobrecarga aguda de ventrículo derecho (S1Q3T3 / McConnell).',
       actionText: 'Administrar Trombolítico Sistémico de Rescate (Alteplasa 50 mg IV)',
       icon: Droplets,
-      isCorrectForCase: currentCase?.hytCategory?.toLowerCase().includes('pulmonar')
+      isCorrectForCase: doesCauseMatchCase('trombosis_pulmonar', currentCase)
     }
   ];
 
@@ -120,10 +121,10 @@ export default function HytModal({
             </div>
             <div>
               <h2 className="text-base font-bold text-white font-mono flex items-center gap-2">
-                INVESTIGACIÓN DE CAUSAS REVERSIBLES DE PARO: 5 H Y 5 T
+                INVESTIGACIÓN DE CAUSAS REVERSIBLES DE PARO: 6 H Y 5 T
               </h2>
               <p className="text-xs text-slate-400 font-mono">
-                Mandatorio en AESP y Asistolia. Selecciona y administra el tratamiento etiológico específico.
+                Mandatorio en AESP y Asistolia. Selecciona y administra el tratamiento etiológico específico (incluye Hipoglicemia).
               </p>
             </div>
           </div>
@@ -138,11 +139,11 @@ export default function HytModal({
         {/* Content Body: 2 Columns (5 H on left, 5 T on right) */}
         <div className="p-4 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
           
-          {/* Column 1: Las 5 H */}
+          {/* Column 1: Las 6 H */}
           <div className="space-y-2.5">
             <div className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400 pb-1 border-b border-slate-800 flex items-center justify-between">
-              <span>LAS 5 H</span>
-              <span className="text-[10px] text-slate-400">Hipovolemia, Hipoxia, H+, Hipo/Hiper K, Hipotermia</span>
+              <span>LAS 6 H</span>
+              <span className="text-[10px] text-slate-400">Hipovolemia, Hipoxia, H+, Hipo/Hiper K, Hipotermia, Hipoglicemia</span>
             </div>
 
             {hList.map((c) => {

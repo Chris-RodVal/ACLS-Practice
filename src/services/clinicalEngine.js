@@ -103,11 +103,11 @@ export function parseClinicalCommand(input) {
   if (text.includes('noradrenalina') || text.includes('norepinefrina') || text.includes('dopamina') || text.includes('vasopresor')) {
     return { action: 'GIVE_VASOPRESSOR', dose: '0.1-0.5 mcg/kg/min', raw };
   }
-  if (text.includes('glucosa') || text.includes('dextrosa') || text.includes('glucosado') || text.includes('sg50') || text.includes('sg 50') || text.includes('sg30') || text.includes('sg10')) {
-    return { action: 'GIVE_GLUCOSE', raw };
-  }
   if (text.includes('hgt') || text.includes('hemogluco') || text.includes('dextrotix') || text.includes('dextro') || text.includes('medir glucosa') || text.includes('tomar glucosa') || text.includes('glicemia') || text.includes('glucemia')) {
     return { action: 'CHECK_HGT', raw };
+  }
+  if (text.includes('glucosa') || text.includes('dextrosa') || text.includes('glucosado') || text.includes('sg50') || text.includes('sg 50') || text.includes('sg30') || text.includes('sg10')) {
+    return { action: 'GIVE_GLUCOSE', raw };
   }
   if (text.includes('suero') || text.includes('cristaloide') || text.includes('fisiologico') || text.includes('ringer') || text.includes('volumen') || text.includes('carga') || text.includes('solucion salina') || text.includes('sf') || text.includes('hartmann') || text.includes('lactato')) {
     const isRinger = text.includes('ringer') || text.includes('hartmann') || text.includes('lactato');
@@ -147,7 +147,22 @@ export function parseClinicalCommand(input) {
   }
 
   // 9. Causas Reversibles y Posparo
-  if (text.includes('h y t') || text.includes('causas reversibles') || text.includes('buscar causas') || text.includes('descompresion') || text.includes('toracocentesis') || text.includes('neumotorax')) {
+  if (text.includes('descompresion') || text.includes('toracocentesis') || text.includes('neumotorax')) {
+    return { action: 'TREAT_HYT', causeId: 'neumotorax', raw };
+  }
+  if (text.includes('pericardiocentesis') || text.includes('taponamiento')) {
+    return { action: 'TREAT_HYT', causeId: 'taponamiento', raw };
+  }
+  if (text.includes('trombolisis') || text.includes('alteplase') || text.includes('alteplasa') || text.includes('tep')) {
+    return { action: 'TREAT_HYT', causeId: 'trombosis_pulmonar', raw };
+  }
+  if (text.includes('glucagon') || text.includes('naloxona') || text.includes('antidoto') || text.includes('dantroleno')) {
+    return { action: 'TREAT_HYT', causeId: 'toxicos', raw };
+  }
+  if (text.includes('recalentamiento') || text.includes('recalentar')) {
+    return { action: 'TREAT_HYT', causeId: 'hipotermia', raw };
+  }
+  if (text.includes('h y t') || text.includes('causas reversibles') || text.includes('buscar causas') || text.includes('6h') || text.includes('5h')) {
     return { action: 'TREAT_HYT', raw };
   }
   if (text.includes('ttm') || text.includes('met') || text.includes('temperatura') || text.includes('hipotermia') || text.includes('enfriamiento') || text.includes('control de temperatura')) {
@@ -159,6 +174,181 @@ export function parseClinicalCommand(input) {
   }
 
   return { action: 'GENERAL_ORDER', raw };
+}
+
+// Shared helper: Determine if post-RCE patient is awake/obeys commands (AHA: TTM only if comatose)
+export function isConsciousPostRce(consciousness = '') {
+  const c = (consciousness || '').toLowerCase();
+  if (!c) return false;
+  if (
+    c.includes('comatos') ||
+    c.includes('sedación') ||
+    c.includes('sedacion') ||
+    c.includes('estupor') ||
+    c.includes('inconsciente') ||
+    c.includes('fallecido')
+  ) {
+    return false;
+  }
+  return (
+    c.includes('consciente') ||
+    c.includes('consciencia') ||
+    c.includes('despierta') ||
+    c.includes('orientado') ||
+    c.includes('orientada') ||
+    c.includes('glasgow 13') ||
+    c.includes('glasgow 14') ||
+    c.includes('glasgow 15') ||
+    c.includes('recupera conciencia') ||
+    c.includes('recupera la conciencia') ||
+    c.includes('recupera la vigilia') ||
+    c.includes('alerta') ||
+    c.includes('habla con el equipo') ||
+    c.includes('respira aliviado') ||
+    c.includes('responde a la voz') ||
+    c.includes('responde a estímulos')
+  );
+}
+
+// Shared helper: Accurately match any treated H/T cause ID (or pacing) against currentCase
+export function doesCauseMatchCase(causeId, currentCase) {
+  if (!causeId || !currentCase) return false;
+  const id = String(causeId).toLowerCase();
+  const hyt = (currentCase.hytCategory || '').toLowerCase();
+  const rev = (currentCase.reversibleCause || '').toLowerCase();
+  const combined = `${hyt} ${rev}`;
+  const glucStr = (currentCase.clinicalExam?.labs?.glucose || '').toLowerCase();
+
+  switch (id) {
+    case 'hipovolemia':
+      return (
+        combined.includes('hipovolemia') ||
+        combined.includes('deshidrat') ||
+        combined.includes('hemorrag') ||
+        combined.includes('hemotórax') ||
+        combined.includes('hemotorax') ||
+        combined.includes('shock neurog') ||
+        combined.includes('shock séptic') ||
+        combined.includes('shock septic') ||
+        combined.includes('suprarrenal')
+      );
+    case 'hipoxia':
+      return (
+        combined.includes('hipoxia') ||
+        combined.includes('asfixia') ||
+        combined.includes('obstrucción de vía') ||
+        combined.includes('obstruccion de via') ||
+        combined.includes('monóxido') ||
+        combined.includes('monoxido') ||
+        combined.includes('anafilaxia') ||
+        combined.includes('ahogamiento') ||
+        combined.includes('sumersión') ||
+        combined.includes('asmát') ||
+        combined.includes('asmat')
+      );
+    case 'hidrogeniones':
+      return (
+        combined.includes('hidrogeniones') ||
+        combined.includes('acidosis') ||
+        combined.includes('cetoacidosis') ||
+        combined.includes('hipo-osmolar') ||
+        combined.includes('hiponatremia') ||
+        combined.includes('suprarrenal')
+      );
+    case 'hiperkalemia':
+      return (
+        combined.includes('hiperkalem') ||
+        combined.includes('hipokalem') ||
+        combined.includes('hiperpotasem') ||
+        combined.includes('hipopotasem') ||
+        combined.includes('potasio') ||
+        combined.includes('electrolit') ||
+        combined.includes('hipocalcem') ||
+        combined.includes('hipomagnesem') ||
+        combined.includes('rabdomiólisis') ||
+        combined.includes('rabdomiolisis')
+      );
+    case 'hipotermia':
+      return (
+        combined.includes('hipotermia') &&
+        (currentCase.initialVitals?.temp ?? 36.5) < 35.0
+      );
+    case 'hipoglicemia':
+      return (
+        combined.includes('hipoglicemia') ||
+        combined.includes('hipoglucemia') ||
+        glucStr.includes('hipoglicemia')
+      );
+    case 'neumotorax':
+      return (
+        combined.includes('neumotórax') ||
+        combined.includes('neumotorax')
+      );
+    case 'taponamiento':
+      return (
+        combined.includes('taponamiento') ||
+        combined.includes('neumoperitoneo') ||
+        combined.includes('causa obstructiva') ||
+        combined.includes('rotura miocárdica') ||
+        combined.includes('rotura miocardica')
+      );
+    case 'toxicos':
+      return (
+        combined.includes('tóxic') ||
+        combined.includes('toxic') ||
+        combined.includes('sobredosis') ||
+        combined.includes('fármaco') ||
+        combined.includes('farmaco') ||
+        combined.includes('anafilaxia') ||
+        combined.includes('tiroid') ||
+        combined.includes('endocrino') ||
+        combined.includes('cianuro') ||
+        combined.includes('colquicina') ||
+        combined.includes('organofosforad') ||
+        combined.includes('betabloque') ||
+        combined.includes('calcioantagon') ||
+        combined.includes('clonidina') ||
+        combined.includes('digitál') ||
+        combined.includes('digital') ||
+        combined.includes('tricíclic') ||
+        combined.includes('triciclic') ||
+        combined.includes('monóxido') ||
+        combined.includes('monoxido') ||
+        combined.includes('mixedemat')
+      );
+    case 'trombosis_coronaria':
+    case 'iam':
+      return (
+        combined.includes('coronaria') ||
+        combined.includes('iam') ||
+        combined.includes('stemi') ||
+        combined.includes('isquemia') ||
+        combined.includes('infarto') ||
+        combined.includes('papilar')
+      );
+    case 'trombosis_pulmonar':
+    case 'tep':
+      return (
+        combined.includes('pulmonar') ||
+        combined.includes('tep') ||
+        combined.includes('embolia')
+      );
+    case 'marcapasos':
+    case 'bloqueo_conduccion':
+      return (
+        combined.includes('marcapasos') ||
+        combined.includes('bloqueo de conducción') ||
+        combined.includes('bloqueo de conduccion') ||
+        combined.includes('falla de conducción') ||
+        combined.includes('falla de conduccion') ||
+        combined.includes('nódulo sinusal') ||
+        combined.includes('nodulo sinusal') ||
+        combined.includes('trifascicular') ||
+        combined.includes('tavi')
+      );
+    default:
+      return false;
+  }
 }
 
 // Generate complete evaluation rubric based directly on the uploaded teacher sheets
@@ -217,6 +407,8 @@ export function evaluateSession(state, currentCase) {
 
   // Category 2: Manejo de la Arritmia Inicial (Taquicardia / Bradicardia)
   if (currentCase.type === 'taquicardia') {
+    const isSinusTach = currentCase.initialVitals.rhythm === 'TAQUICARDIA_SINUSAL';
+    const isPolymorphicVt = currentCase.initialVitals.rhythm === 'TORSADES';
     items.push({ isCategoryHeader: true, title: '2. Manejo de la Taquicardia Inicial' });
     items.push({
       label: 'Administra oxígeno si es necesario, coloca el monitor, abre una vía IV',
@@ -230,19 +422,36 @@ export function evaluateSession(state, currentCase) {
     });
     items.push({
       label: `Reconoce la taquicardia (${currentCase.initialVitals.rhythmName})`,
-      done: Boolean(hasConnectedMonitor || studentDiagnosedRhythm || actionsTaken.some(a => ['SYNC_CARDIOVERSION', 'ORDER_12_LEAD', 'CONNECT_MONITOR', 'GIVE_ADENOSINE', 'GIVE_AMIODARONE', 'CHECK_PULSE_RHYTHM'].includes(a.type))),
+      done: Boolean(hasConnectedMonitor || studentDiagnosedRhythm || actionsTaken.some(a => ['SYNC_CARDIOVERSION', 'DEFIB_SHOCK', 'ORDER_12_LEAD', 'CONNECT_MONITOR', 'GIVE_ADENOSINE', 'GIVE_AMIODARONE', 'GIVE_MAGNESIUM', 'CHECK_PULSE_RHYTHM'].includes(a.type))),
       note: `Diagnóstico: ${currentCase.initialVitals.rhythmName}`
     });
     items.push({
       label: 'Reconoce síntomas ocasionados por la taquicardia (Inestabilidad hemodinámica)',
-      done: Boolean(hasCheckedBp || actionsTaken.some(a => ['TAKE_BP', 'SYNC_CARDIOVERSION', 'CHECK_CONSCIOUSNESS', 'CHECK_PULSE_RHYTHM'].includes(a.type))),
+      done: Boolean(hasCheckedBp || actionsTaken.some(a => ['TAKE_BP', 'SYNC_CARDIOVERSION', 'DEFIB_SHOCK', 'CHECK_CONSCIOUSNESS', 'CHECK_PULSE_RHYTHM'].includes(a.type))),
       note: currentCase.initialVitals.isStable ? 'Paciente estable' : `Inestable: ${currentCase.initialVitals.stabilityReason}`
     });
-    items.push({
-      label: 'Realiza la cardioversión sincronizada inmediata (si inestable) o terapia farmacológica apropiada',
-      done: Boolean(actionsTaken.some(a => ['SYNC_CARDIOVERSION', 'GIVE_ADENOSINE', 'GIVE_AMIODARONE'].includes(a.type)) || (currentCase.initialVitals.isStable && hasConnectedMonitor)),
-      note: 'Conducta terapéutica acorde al algoritmo de taquicardia con pulso'
-    });
+    if (isSinusTach) {
+      items.push({
+        label: 'Identifica Taquicardia Sinusal compensatoria: trata la causa subyacente (NO cardiovertir)',
+        done: Boolean(
+          !criticalErrors.some(e => e.includes('Taquicardia Sinusal')) &&
+          (hasGivenOxygen || hasGivenVolume || hasIdentifiedHyt || treatedCauses.length > 0 || actionsTaken.some(a => ['GIVE_OXYGEN', 'GIVE_FLUIDS', 'TREAT_HYT', 'GIVE_BICARBONATE', 'GIVE_CALCIUM'].includes(a.type)))
+        ),
+        note: 'En taquicardia sinusal compensatoria la prioridad es tratar la causa subyacente, nunca cardiovertir'
+      });
+    } else if (isPolymorphicVt) {
+      items.push({
+        label: 'Realiza desfibrilación no sincronizada de alta energía (TV polimorfa inestable) y/o Sulfato de Magnesio',
+        done: Boolean(shockCount > 0 || actionsTaken.some(a => ['DEFIB_SHOCK', 'SYNC_CARDIOVERSION', 'GIVE_MAGNESIUM'].includes(a.type))),
+        note: 'En TV polimorfa/Torsades inestable se indica descarga no sincronizada (200J) y Sulfato de Magnesio 2g IV'
+      });
+    } else {
+      items.push({
+        label: 'Realiza la cardioversión sincronizada inmediata (si inestable) o terapia farmacológica apropiada',
+        done: Boolean(actionsTaken.some(a => ['SYNC_CARDIOVERSION', 'GIVE_ADENOSINE', 'GIVE_AMIODARONE'].includes(a.type)) || (currentCase.initialVitals.isStable && hasConnectedMonitor)),
+        note: 'Conducta terapéutica acorde al algoritmo de taquicardia con pulso'
+      });
+    }
   } else {
     items.push({ isCategoryHeader: true, title: '2. Manejo de la Bradicardia Inicial' });
     items.push({
@@ -296,9 +505,9 @@ export function evaluateSession(state, currentCase) {
       note: hasAchievedRce ? 'RCE logrado eficazmente durante los ciclos' : `${cprCyclesCompleted} ciclo(s) de 2 min completados`
     });
     items.push({
-      label: 'Administra las dosis y fármacos apropiados (Adrenalina tras 2° choque, Amiodarona tras 3er choque)',
+      label: 'Administra las dosis y fármacos apropiados (Adrenalina tras 2° choque, Amiodarona/Lidocaína tras 3er choque)',
       done: Boolean((hasAchievedRce && shockCount <= 1) || (adrenalineCount >= 1 && (shockCount < 3 || amiodaroneCount >= 1)) || (shockCount >= 1 && hasAchievedRce)),
-      note: (hasAchievedRce && shockCount <= 1) ? 'RCE precoz tras 1° descarga: Fármacos no requeridos' : `Adrenalina: ${adrenalineCount} dosis | Amiodarona: ${amiodaroneCount} dosis`
+      note: (hasAchievedRce && shockCount <= 1) ? 'RCE precoz tras 1° descarga: Fármacos no requeridos' : `Adrenalina: ${adrenalineCount} dosis | Amiodarona/Lidocaína: ${amiodaroneCount} dosis`
     });
   } else {
     items.push({ isCategoryHeader: true, title: '3. Manejo de la AESP / Asistolia (Ritmo No Desfibrilable)' });
@@ -313,8 +522,8 @@ export function evaluateSession(state, currentCase) {
       note: 'Cumple principio fundamental: No chocar AESP/Asistolia'
     });
     items.push({
-      label: 'Comenta y trata las causas reversibles potenciales de la AESP/Asistolia (las 5 H y 5 T)',
-      done: Boolean(hasIdentifiedHyt || hasGivenVolume || treatedCauses.length > 0 || actionsTaken.some(a => ['TREAT_HYT', 'GIVE_FLUIDS', 'GIVE_GLUCOSE', 'GIVE_CALCIUM', 'GIVE_BICARBONATE', 'CHECK_HGT'].includes(a.type))),
+      label: 'Comenta y trata las causas reversibles potenciales de la AESP/Asistolia (las 6 H y 5 T)',
+      done: Boolean(hasIdentifiedHyt || hasGivenVolume || treatedCauses.length > 0 || actionsTaken.some(a => ['TREAT_HYT', 'GIVE_FLUIDS', 'GIVE_GLUCOSE', 'GIVE_CALCIUM', 'GIVE_BICARBONATE', 'CHECK_HGT', 'START_PACER'].includes(a.type))),
       note: hasIdentifiedHyt ? `Causa identificada y tratada: ${currentCase.hytCategory}` : 'Investigación y tratamiento de causas reversibles completado'
     });
     items.push({
@@ -352,10 +561,7 @@ export function evaluateSession(state, currentCase) {
     note: 'Optimización hemodinámica posparo iniciada'
   });
 
-  const isConsciousPatient = (consciousness || '').toLowerCase().includes('despierta') || 
-                             (consciousness || '').toLowerCase().includes('orientado') || 
-                             (consciousness || '').toLowerCase().includes('glasgow 14') || 
-                             (consciousness || '').toLowerCase().includes('glasgow 15');
+  const isConsciousPatient = isConsciousPostRce(consciousness);
 
   items.push({
     label: 'Considera el Manejo Específico de la Temperatura (MET / TTM 32-36 °C x 24h si no obedece órdenes)',
@@ -382,7 +588,7 @@ export function evaluateSession(state, currentCase) {
     label: 'Técnica física y ergonomía de las compresiones torácicas (postura vertical a 90°, talón en mitad inferior del esternón)',
     done: false,
     isNotApplicable: true,
-    note: 'No aplicable a la simulación virtual — Evaluado en box presencial directamente sobre el maniquí'
+    note: 'No aplicable a la simulación virtual — Evaluado en box presencial directamente sobre el fantoma'
   });
   items.push({
     label: 'Habilidades no técnicas y liderazgo presencial en el box (lenguaje corporal, tono de voz claro y circuito cerrado)',

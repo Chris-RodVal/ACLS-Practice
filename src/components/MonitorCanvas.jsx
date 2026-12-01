@@ -135,7 +135,8 @@ export default function MonitorCanvas({
       // Determine effective electrical rate for oscilloscope animation
       let currentHr = p.isPacingActive ? p.pacerRate : p.hr;
       const isAesp = p.rhythm === 'AESP' || (typeof p.rhythm === 'string' && p.rhythm.includes('AESP'));
-      const isAfib = p.rhythm === 'FA_RVR' || p.rhythm === 'FA';
+      const isAfib = p.rhythm === 'FA_RVR' || p.rhythm === 'FA' || p.rhythm === 'FIBRILACION_AURICULAR' || p.rhythm === 'FA_PREEXCITADA';
+      const isPreexcitedAfib = p.rhythm === 'FA_PREEXCITADA';
       
       // When mechanical pulse is lost (cardiac arrest or arrhythmia), the heart still has electrical depolarization:
       if (!currentHr || currentHr <= 0) {
@@ -145,12 +146,16 @@ export default function MonitorCanvas({
           currentHr = 48;
         } else if (p.rhythm === 'TORSADES') {
           currentHr = 220;
-        } else if (p.rhythm === 'TSVP') {
+        } else if (p.rhythm === 'TSVP' || p.rhythm === 'TAQUICARDIA_SUPRAVENTRICULAR') {
           currentHr = 180;
+        } else if (isPreexcitedAfib) {
+          currentHr = 230;
         } else if (isAfib) {
           currentHr = 150;
-        } else if (p.rhythm === 'FLUTTER') {
+        } else if (p.rhythm === 'FLUTTER' || p.rhythm === 'FLUTTER_AURICULAR') {
           currentHr = 150;
+        } else if (p.rhythm === 'TAQUICARDIA_SINUSAL') {
+          currentHr = 145;
         }
       }
 
@@ -166,14 +171,16 @@ export default function MonitorCanvas({
         s.beatPhase = 0;
 
         // Choose NEXT beat duration:
-        if (isAfib) {
+        if (isPreexcitedAfib) {
+          // WPW Pre-excited AFib (FBI: Fast, Broad, Irregular) with ultra-rapid irregular RR (<200-350ms)
+          const meanInterval = 60 / currentHr;
+          const randomFactor = 0.62 + Math.random() * 0.76;
+          s.currentBeatDuration = Math.max(0.18, Math.min(0.45, meanInterval * randomFactor));
+        } else if (isAfib) {
           // Atrial Fibrillation with RVR:
           // "Irregularmente irregular" - varying RR intervals with physiological dispersion around mean HR (~140-160 lpm).
-          // Intervals range between ~0.24s (~250 lpm) and ~0.65s (~92 lpm) with occasional compensatory pauses.
           const meanInterval = 60 / currentHr;
-          // Random spread between 0.65 and 1.35
           const randomFactor = 0.65 + Math.random() * 0.70;
-          // 15% probability of a diastolic pause (Ashman sequence)
           const pauseFactor = Math.random() < 0.15 ? 1.40 + Math.random() * 0.30 : 1.0;
           s.currentBeatDuration = Math.max(0.24, Math.min(0.75, meanInterval * randomFactor * pauseFactor));
         } else if (p.rhythm === 'BAV_2_WENCKEBACH' || p.rhythm === 'BAV_2_MOBITZ_1') {
@@ -184,8 +191,9 @@ export default function MonitorCanvas({
           s.currentBeatDuration = 60 / currentHr;
         }
 
-        // Trigger audible QRS beep on beat onset (and sync blip if cardioversion sync is on)
-        if (p.pulsePresent || ['TV_MONOMORFA', 'TSVP', 'FA_RVR', 'FLUTTER', 'SINUSAL', 'SINUSAL_BRADI', 'BRADICARDIA_SINUSAL', 'BAV_3', 'BAV_2_MOBITZ_2'].includes(p.rhythm)) {
+        // Trigger audible QRS beep on beat onset for ANY organized rhythm (including AESP, BAV, etc.)
+        const silentRhythms = ['FV', 'FV_FINA', 'FV_GRUESA', 'ASISTOLIA'];
+        if (!silentRhythms.includes(p.rhythm)) {
           if (p.isSync) {
             soundEngine.playSyncBeep();
           }
@@ -465,11 +473,18 @@ function getECGValue(rhythm, p, s, isCprActive, isPacingActive, ecgGain = 1.0, t
 
     case 'FA_RVR':
     case 'FA':
+    case 'FIBRILACION_AURICULAR':
       // Fibrilación Auricular con RVR: irregularmente irregular, sin ondas P, f-waves caóticas
       val = getAfibComplex(timeSinceLastBeat, currentBeatDuration, performance.now() * 0.001);
       break;
 
-    case 'FLUTTER': {
+    case 'FA_PREEXCITADA':
+      // FA Preexcitada (WPW - FBI: Fast, Broad, Irregular) con onda delta y QRS ancho variable
+      val = getPreexcitedAfibComplex(timeSinceLastBeat, currentBeatDuration, performance.now() * 0.001, 1.0);
+      break;
+
+    case 'FLUTTER':
+    case 'FLUTTER_AURICULAR': {
       // Atrial Flutter 2:1: ondas F negativas en serrucho a 300 lpm en D2 (2 ondas F por complejo)
       const fSaw = -((((p * 2) % 1.0) - 0.5) * 0.35);
       val = getStandardPQRST(p, false, true, false, 0.0) + fSaw;
@@ -477,8 +492,14 @@ function getECGValue(rhythm, p, s, isCprActive, isPacingActive, ecgGain = 1.0, t
     }
 
     case 'TSVP':
+    case 'TAQUICARDIA_SUPRAVENTRICULAR':
       // Narrow QRS, high rate, retro or hidden P wave
       val = getStandardPQRST(p, false, true, false, 0.0);
+      break;
+
+    case 'TAQUICARDIA_SINUSAL':
+      // Taquicardia Sinusal: onda P visible antes de cada QRS angosto regular
+      val = getStandardPQRST(p, true, true, false, 0.0);
       break;
 
     case 'BAV_1':
@@ -498,11 +519,13 @@ function getECGValue(rhythm, p, s, isCprActive, isPacingActive, ecgGain = 1.0, t
       break;
 
     case 'BAV_3':
+    case 'BLOQUEO_AV_3':
       // 3rd degree AV block: independent marching P waves with slow wide ventricular escape
       val = getBroadPQRST(p, true);
       break;
 
     case 'SINE_WAVE':
+    case 'RITMO_SINOVENTRICULAR':
       // Severe hyperkalemia: Sine wave rhythm (wide QRS merging into tall peaked T)
       val = Math.sin(p * Math.PI * 2) * 1.1 + Math.sin(p * Math.PI * 4) * 0.2;
       break;
@@ -518,6 +541,7 @@ function getECGValue(rhythm, p, s, isCprActive, isPacingActive, ecgGain = 1.0, t
       break;
 
     case 'PACED':
+    case 'RITMO_MARCAPASOS':
       // Transcutaneous or transvenous pacer: sharp pacer spike + wide QRS
       val = getPacedComplex(p);
       break;
@@ -582,7 +606,10 @@ function getECGV5Value(rhythm, p, s, isCprActive, ecgGain = 1.0, timeSinceLastBe
   } else if (isAesp) {
     // AESP en V5: complejos organizados idioventriculares
     val = getAespComplex(p) * 0.85;
-  } else if (rhythm === 'FA_RVR' || rhythm === 'FA') {
+  } else if (rhythm === 'FA_PREEXCITADA') {
+    // V5 vector para FA preexcitada (WPW): QRS ancho irregular con onda delta
+    val = getPreexcitedAfibComplex(timeSinceLastBeat, currentBeatDuration, performance.now() * 0.001 + 0.25, 1.25);
+  } else if (rhythm === 'FA_RVR' || rhythm === 'FA' || rhythm === 'FIBRILACION_AURICULAR') {
     // V5 vector para FA: complexes QRS estrechos con R prominente y f-waves desfasadas
     val = getAfibComplex(timeSinceLastBeat, currentBeatDuration, performance.now() * 0.001 + 0.25, 1.35);
   } else if (rhythm === 'TORSADES' || (typeof rhythm === 'string' && rhythm.includes('TORSADE'))) {
@@ -591,6 +618,8 @@ function getECGV5Value(rhythm, p, s, isCprActive, ecgGain = 1.0, timeSinceLastBe
     val = getTorsadesComplex(nowSec, 'V5');
   } else if (['TV_MONOMORFA', 'TVSP'].includes(rhythm)) {
     val = getMonomorphicVtComplex(p, true);
+  } else if (rhythm === 'SINE_WAVE' || rhythm === 'RITMO_SINOVENTRICULAR') {
+    val = Math.sin(p * Math.PI * 2 + 0.4) * 0.95;
   } else {
     // Normal V5 has taller R wave and inverted or distinct T wave
     val = getStandardPQRST(p, true, true, false, 0.0, 1.2);
@@ -881,6 +910,30 @@ function getAfibComplex(timeSec, cycleDuration, nowSec, rScale = 1.0) {
     y += stStrain + tWave;
   }
 
+  return y;
+}
+
+// Pre-excited Atrial Fibrillation (WPW - FBI: Fast, Broad, Irregular)
+function getPreexcitedAfibComplex(timeSec, cycleDuration, nowSec, rScale = 1.0) {
+  let y = 0;
+  // Chaotic f-waves baseline
+  y += Math.sin(nowSec * 52) * 0.04 + Math.cos(nowSec * 84) * 0.03 + (Math.random() - 0.5) * 0.02;
+
+  // Variable pre-excitation degree beat-to-beat (beat-to-beat QRS width/morphology variation)
+  const preexVar = 0.85 + 0.30 * Math.abs(Math.sin(Math.floor(nowSec * 3.1) * 1.7));
+
+  // Slurred delta wave upslope (0.01 - 0.07s) + broad R peak (0.07 - 0.14s) -> QRS ~140-160ms
+  if (timeSec >= 0.01 && timeSec < 0.07) {
+    const dPhase = (timeSec - 0.01) / 0.06;
+    y += dPhase * 0.48 * rScale * preexVar; // slurred delta upslope
+  } else if (timeSec >= 0.07 && timeSec < 0.14) {
+    const rPhase = (timeSec - 0.07) / 0.07;
+    y += (0.48 + Math.sin(rPhase * Math.PI) * 0.72) * rScale * preexVar;
+  } else if (timeSec >= 0.14 && timeSec < 0.22) {
+    // Discordant inverted T wave
+    const tPhase = (timeSec - 0.14) / 0.08;
+    y -= Math.sin(tPhase * Math.PI) * 0.34 * preexVar;
+  }
   return y;
 }
 

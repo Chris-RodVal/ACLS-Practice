@@ -97,8 +97,17 @@ export default function TwelveLeadModal({ isOpen, onClose, currentCase, phase, r
     if (key.includes('FV')) {
       return { hr: 'Caótico (>300)', pr: '—', qrs: '—', qtc: '—', axis: 'Caótico', interp: 'FIBRILACIÓN VENTRICULAR GRUESA' };
     }
-    if (key.includes('TORSADES') || key.includes('TVSP')) {
+    if (key.includes('TORSADES')) {
       return { hr: '220 lpm', pr: '—', qrs: '180 ms', qtc: '>560 ms', axis: 'Torsión periódica', interp: 'TAQUICARDIA VENTRICULAR POLIMORFA / TORSADES DE POINTES' };
+    }
+    if (key.includes('TVSP')) {
+      return { hr: '185 lpm (Sin Pulso)', pr: '—', qrs: '165 ms', qtc: 'Prolongado', axis: '-90° (Eje extremo)', interp: 'TAQUICARDIA VENTRICULAR SIN PULSO (TVSP — RITMO DESFIBRILABLE)' };
+    }
+    if (key.includes('SINE_WAVE') || key.includes('SINOVENTRICULAR')) {
+      return { hr: '38 lpm', pr: 'Ausente', qrs: '220 ms (Sinusoidal)', qtc: 'Prolongado', axis: 'Indeterminado', interp: 'RITMO SINOVENTRICULAR EN ONDA SINUSOIDAL (HIPERKALEMIA CRÍTICA)' };
+    }
+    if (key.includes('DIGITALIS')) {
+      return { hr: '34 lpm', pr: 'Ausente / Unión', qrs: '92 ms', qtc: 'Acortado', axis: '+45°', interp: 'RITMO DE ESCAPE DE LA UNIÓN CON CUBETA DIGITÁLICA (TOXICIDAD DIGITÁLICA)' };
     }
     if (key.includes('TV_MONOMORFA') || key === 'TV') {
       return { hr: '185 lpm', pr: '—', qrs: '160 ms', qtc: 'Prolongado', axis: '-90° (Eje extremo)', interp: 'TAQUICARDIA VENTRICULAR MONOMORFA (QRS Ancho regular)' };
@@ -512,7 +521,7 @@ function calculateLeadSample(leadName, p, rhythm, phase, currentCase, globalX = 
   }
 
   // 3. TORSADES DE POINTES / TV POLIMORFA ("Twisting of the points")
-  if (activeRhythm === 'TORSADES' || activeRhythm.includes('TORSADE') || activeRhythm === 'TVSP') {
+  if (activeRhythm === 'TORSADES' || activeRhythm.includes('TORSADE')) {
     // Escala temporal de papel ECG: 25 mm/s = 100 píxeles por segundo
     const t = globalX * 0.01;
 
@@ -549,12 +558,48 @@ function calculateLeadSample(leadName, p, rhythm, phase, currentCase, globalX = 
     return val;
   }
 
-  // 4. TAQUICARDIA VENTRICULAR MONOMORFA
-  if (activeRhythm === 'TV_MONOMORFA' || activeRhythm === 'TV') {
+  // 4. TAQUICARDIA VENTRICULAR MONOMORFA / TVSP
+  if (activeRhythm === 'TV_MONOMORFA' || activeRhythm === 'TVSP' || activeRhythm === 'TV') {
     const isNegativeLead = ['aVR', 'V1'].includes(leadName);
     const wave = Math.sin(p * Math.PI * 2);
     const shape = wave > 0 ? Math.pow(wave, 0.8) * 1.35 : -Math.pow(Math.abs(wave), 1.2) * 1.15;
     return (isNegativeLead ? -shape : shape) + (Math.random() - 0.5) * 0.03;
+  }
+
+  // 4b. RITMO SINOVENTRICULAR (HIPERKALEMIA CRÍTICA — ONDA SINUSOIDAL)
+  if (activeRhythm === 'SINE_WAVE' || activeRhythm.includes('SINOVENTRICULAR')) {
+    const inv = leadName === 'aVR' ? -1 : 1;
+    return inv * (Math.sin(p * Math.PI * 2) * 1.1 + Math.sin(p * Math.PI * 4) * 0.22);
+  }
+
+  // 4c. TOXICIDAD DIGITÁLICA (CUBETA DIGITÁLICA / ESCAPE DE LA UNIÓN)
+  if (activeRhythm === 'DIGITALIS_TOXICITY' || activeRhythm.includes('DIGITAL')) {
+    let y = 0;
+    const isNegative = leadName === 'aVR';
+    if (p >= 0.20 && p < 0.24) y += isNegative ? -1.0 : 1.1;
+    else if (p >= 0.24 && p < 0.44) {
+      // Depresión cóncava en cubeta del segmento ST
+      const stPhase = (p - 0.24) / 0.20;
+      y += isNegative ? 0.22 : -Math.sin(stPhase * Math.PI) * 0.35;
+    } else if (p >= 0.44 && p <= 0.56) {
+      y += isNegative ? -0.15 : 0.18;
+    }
+    return y;
+  }
+
+  // 4d. FA PREEXCITADA (WPW - QRS ANCHO IRREGULAR CON ONDA DELTA)
+  if (activeRhythm.includes('FA_PREEXCITADA')) {
+    let y = Math.sin(p * 45) * 0.04 + (Math.random() - 0.5) * 0.02;
+    const inv = leadName === 'aVR' ? -1 : 1;
+    if (p >= 0.12 && p < 0.26) {
+      // Onda delta empastada
+      y += inv * ((p - 0.12) / 0.14) * 0.65;
+    } else if (p >= 0.26 && p < 0.40) {
+      y += inv * (0.65 + Math.sin(((p - 0.26) / 0.14) * Math.PI) * 0.75);
+    } else if (p >= 0.42 && p < 0.60) {
+      y -= inv * Math.sin(((p - 0.42) / 0.18) * Math.PI) * 0.40;
+    }
+    return y;
   }
 
   // 5. FLUTTER AURICULAR (Ondas F en dientes de sierra a 300 lpm en DII, DIII, aVF)

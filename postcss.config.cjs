@@ -1,6 +1,8 @@
 module.exports = {
   plugins: {
     tailwindcss: {},
-    autoprefixer: {},
+    autoprefixer: {
+      overrideBrowserslist: ['> 0.2%', 'not dead']
+    },
   },
 };
